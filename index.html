@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EduSuivi : toute la classe dans une seule poche</title>
+<meta name="description" content="Appel en touchant seulement les absents, notes par trimestre, bulletins, alertes aux parents et délégué de classe. Pour les écoles de Côte d’Ivoire.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#top"><i>É</i>EduSuivi</a>
+  <nav><a href="#demo">Essayer</a><a href="#fonctions">Fonctions</a><a href="#roles">Pour qui</a><a href="#bulletin">Bulletin</a><a href="#faq">Questions</a></nav>
+  <a class="btn sm" href="app.html">Se connecter</a>
+</div></header>
+
+<section class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap hg">
+    <div>
+      <span class="pill"><span class="flag"><i></i><i></i><i></i></span>Conçu pour les écoles ivoiriennes</span>
+      <h1>Toute la classe, <em>dans une seule poche.</em></h1>
+      <p class="lead">L’appel en touchant seulement les absents, les notes par trimestre, des bulletins prêts à imprimer et des parents prévenus aussitôt. Fini les cahiers égarés et les moyennes refaites à la main.</p>
+      <div class="btns"><a class="btn big" href="app.html">Créer mon compte</a><a class="btn g big" href="#demo">Essayer l’appel</a></div>
+      <ul class="chips"><li>Appel en 10 secondes</li><li>3 trimestres</li><li>Alertes aux parents</li><li>Délégué de classe</li></ul>
+    </div>
+    <div class="stage"><div class="rig" id="rig">
+      <div class="phone"><div class="scr">
+        <div class="hb">Bonjour, <em>3e A</em><small>Mathématiques · 1er trimestre</small></div>
+        <div class="cards">
+          <div class="mc"><small>Moyenne de la classe</small><div class="n">13,4<sub> /20</sub></div></div>
+          <div class="mc"><small>Moyennes</small><div class="pl"><i style="--h:80%"></i><i style="--h:55%"></i><i style="--h:92%"></i><i style="--h:38%"></i><i style="--h:70%"></i></div></div>
+        </div>
+        <div class="ab"><b>Appel du jour</b>
+          <div class="row2"><span>Awa Traoré</span><u>Présent</u></div>
+          <div class="row2"><span>Ibrahim Koné</span><u class="a">Absent</u></div>
+          <div class="row2"><span>Marie Kouadio</span><u>Présent</u></div>
+          <div class="row2"><span>Yacouba Diallo</span><u>Présent</u></div>
+        </div>
+      </div></div>
+      <div class="fl f1">Appel validé<b>1 absent, 5 présents</b></div>
+      <div class="fl f2">Parent alerté<b>WhatsApp envoyé</b></div>
+      <div class="fl f3">Bulletin prêt<b>Rang 2/32</b></div>
+    </div></div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="mt">
+  <span>Appel par absents</span><span>Notes pondérées</span><span>Trimestres</span><span>Bulletins en PDF</span><span>Espace parent</span><span>Délégué de classe</span><span>Courbes d’évolution</span><span>Emploi du temps</span>
+  <span>Appel par absents</span><span>Notes pondérées</span><span>Trimestres</span><span>Bulletins en PDF</span><span>Espace parent</span><span>Délégué de classe</span><span>Courbes d’évolution</span><span>Emploi du temps</span>
+</div></div>
+
+<section class="sec" id="demo"><div class="wrap demo">
+  <div class="rv">
+    <span class="eyebrow">Essayez maintenant</span>
+    <h2>L’appel en <em>dix secondes.</em></h2>
+    <p class="sub">Plus besoin de cocher tout le monde. Touchez uniquement les élèves absents, puis validez : tous les autres sont automatiquement présents. Les parents des absents sont prévenus.</p>
+    <p class="sub" style="font-size:15px">Jouez avec la démo à droite, c’est exactement le même geste que dans l’application.</p>
+  </div>
+  <div class="dc rv d1">
+    <div class="dh"><b>3e A · Mathématiques</b><span id="dcnt">0 absent</span></div>
+    <div class="tip">Touchez seulement les absents</div>
+    <div id="dl"></div>
+    <button class="btn" id="dv">Valider l’appel</button>
+    <div class="res" id="dres"></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="fonctions"><div class="wrap">
+  <span class="eyebrow rv">Tout au même endroit</span>
+  <h2 class="rv">Chaque outil d’une classe, <em>sans paperasse.</em></h2>
+  <div class="bento">
+    <div class="bc dkk s3 r2 rv">
+      <span class="tag">Appel par exception</span><h3>Vous ne cochez que les absents.</h3><p>Le reste de la classe est présent par défaut. Retards et absences justifiées en un geste, taux de présence calculé tout seul.</p>
+      <div class="miniabs"><div>Awa Traoré<b>présent</b></div><div class="x">Ibrahim Koné<b>ABSENT</b></div><div>Marie Kouadio<b>présent</b></div><div class="x">Serge Aka<b>ABSENT</b></div><div>Fatou Bamba<b>présent</b></div></div>
+      <div class="bot"><div class="pc">67 %<small>de présence aujourd’hui</small></div><span class="vb2">Valider l’appel (2 absents)</span></div>
+    </div>
+    <div class="bc mi s3 rv d1">
+      <span class="tag">Trimestres</span><h3>Notes pondérées par période.</h3><p>1er, 2e, 3e trimestre ou année entière. Coefficients par évaluation et par matière.</p>
+      <div class="vbs"><i style="--h:70%"></i><i style="--h:50%"></i><i style="--h:90%"></i><i style="--h:42%"></i><i style="--h:76%"></i><i style="--h:60%"></i><i style="--h:84%"></i></div>
+    </div>
+    <div class="bc pe s3 rv d2">
+      <span class="tag">Parents</span><h3>Alerte dès qu’un enfant est absent.</h3><p>Le parent voit l’absence dans son espace. Vous pouvez aussi le prévenir sur WhatsApp en un clic.</p>
+      <div class="wab">EduSuivi : Ibrahim Koné (3e A) a été absent le 17 novembre en Mathématiques.<small>08:12 ✓✓</small></div>
+    </div>
+    <div class="bc s2 rv">
+      <span class="tag" style="background:#dff1e8;color:#0f6b4f">Évolution</span><h3>La progression se voit.</h3>
+      <svg class="evo" viewBox="0 0 240 90"><path class="l" pathLength="1" d="M8 70 C40 60 55 40 90 46 S150 22 180 28 S220 14 232 10"/></svg>
+    </div>
+    <div class="bc bl s2 rv d1"><span class="tag">Délégué</span><h3>Le délégué aide, sans tout voir.</h3><p>Il fait l’appel et saisit seulement les notes que vous lui confiez. Vous publiez.</p></div>
+    <div class="bc s2 rv d2"><span class="tag" style="background:#fde7d8;color:#d9570f">Bulletin</span><h3>Prêt à imprimer.</h3><p>Moyennes, rang, appréciation et PDF en un clic.</p></div>
+    <div class="bc s3 rv"><span class="tag" style="background:#dff1e8;color:#0f6b4f">Emploi du temps</span><h3>Importez le PDF de l’école.</h3><p>Il contient tous les professeurs ? EduSuivi ne garde que vos cours, et chaque élève les voit dans son propre emploi du temps. Sans conflit d’horaire.</p></div>
+    <div class="bc s3 rv d1"><span class="tag" style="background:#fde7d8;color:#d9570f">Import Excel</span><h3>Votre liste en une seconde.</h3><p>Importez nom et matricule depuis Excel. Les élèves rejoignent ensuite avec le code de la classe.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="roles"><div class="wrap">
+  <span class="eyebrow rv">Pour qui</span>
+  <h2 class="rv">Chacun son espace, <em>jamais celui des autres.</em></h2>
+  <div class="rl rv">
+    <div class="tabs" id="tabs"></div>
+    <div class="pn" id="pn"></div>
+  </div>
+</div></section>
+
+<section class="stats"><div class="wrap sg">
+  <div class="rv"><div class="num" data-n="6">0</div><span>espaces dédiés</span></div>
+  <div class="rv d1"><div class="num" data-n="3">0</div><span>trimestres suivis</span></div>
+  <div class="rv d2"><div class="num" data-n="10" data-s=" s">0</div><span>pour faire l’appel</span></div>
+  <div class="rv d3"><div class="num" data-n="100" data-s=" %">0</div><span>en français</span></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <span class="eyebrow rv">Démarrer</span>
+  <h2 class="rv">Prêt en <em>trois étapes.</em></h2>
+  <div class="steps">
+    <div class="step rv"><b>1</b><h3>Créez votre classe</h3><p>Ajoutez vos élèves un par un ou importez la liste depuis Excel.</p></div>
+    <div class="step rv d1"><b>2</b><h3>Partagez le code</h3><p>Élèves et parents rejoignent la classe avec le code et le matricule.</p></div>
+    <div class="step rv d2"><b>3</b><h3>Appel, notes, bulletins</h3><p>Touchez les absents, saisissez les notes, imprimez les bulletins.</p></div>
+  </div>
+</div></section>
+
+<section class="sec bsec" id="bulletin"><div class="wrap bg">
+  <div class="rv">
+    <span class="eyebrow">Bulletin et évolution</span>
+    <h2>Le bulletin <em>se fait tout seul.</em></h2>
+    <p class="sub">Moyenne par matière, moyenne générale pondérée, rang, appréciation, absences et courbe de progression sur l’année. Un clic pour l’enregistrer en PDF.</p>
+    <div class="btns" style="margin-top:28px"><a class="btn big" href="app.html">Générer mon premier bulletin</a></div>
+  </div>
+  <div class="sheet rv d1">
+    <header><div><small>Lycée Moderne · Année 2026-2027</small><h4>Bulletin du 1er trimestre</h4><small>Awa Traoré · 3e A</small></div><div class="gn"><small>Moyenne</small>13,71</div></header>
+    <table><tr><th>Matière</th><th>Moy.</th><th>Coef.</th><th>Rang</th><th></th></tr>
+      <tr><td>Mathématiques</td><td><b>15,00</b></td><td>4</td><td>3/32</td><td><span class="tg">Très bien</span></td></tr>
+      <tr><td>Français</td><td><b>12,00</b></td><td>3</td><td>8/32</td><td><span class="tg">Bien</span></td></tr>
+      <tr><td>Histoire-Géo</td><td><b>13,50</b></td><td>2</td><td>5/32</td><td><span class="tg">Bien</span></td></tr>
+    </table>
+    <svg viewBox="0 0 400 110"><g stroke="#e3e9e4"><line x1="10" x2="390" y1="20" y2="20"/><line x1="10" x2="390" y1="60" y2="60"/><line x1="10" x2="390" y1="100" y2="100"/></g><path class="l" pathLength="1" d="M20 80 C80 70 120 54 190 50 S300 30 380 18"/></svg>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <span class="eyebrow rv">Questions fréquentes</span>
+  <h2 class="rv">Vous vous <em>demandez…</em></h2>
+  <div class="faq rv">
+    <details><summary>Où sont enregistrées mes données ?</summary><p>Dans cette démonstration, directement dans votre navigateur, sur votre appareil. Rien n’est envoyé sur Internet.</p></details>
+    <details><summary>Les parents sont-ils vraiment prévenus ?</summary><p>Un parent inscrit voit l’alerte d’absence dans son espace dès que l’appel est validé. Vous pouvez en plus lui écrire sur WhatsApp en un clic depuis la feuille d’appel.</p></details>
+    <details><summary>Le délégué peut-il tout modifier ?</summary><p>Non. Il fait l’appel et saisit uniquement les notes que le professeur lui confie. Il ne publie rien, ne peut pas saisir sa propre note et ne voit pas les moyennes des autres.</p></details>
+    <details><summary>Comment les élèves et les parents rejoignent-ils la classe ?</summary><p>Avec le code de la classe donné par le professeur et le matricule de l’élève, vérifié dans la liste. Un parent peut suivre plusieurs matières et plusieurs enfants.</p></details>
+    <details><summary>Notre emploi du temps est un PDF avec tous les professeurs, que se passe-t-il ?</summary><p>Chaque professeur importe le PDF et indique son nom. EduSuivi repère ses lignes et ne garde que ses cours (jour ou date, horaire, matière, classe), qu’il peut vérifier et corriger avant de valider. Les élèves de ses classes les voient ensuite automatiquement. Il peut aussi tout saisir à la main, chaque semaine ou à une date précise.</p></details>
+    <details><summary>Peut-on importer une liste d’élèves ?</summary><p>Oui. Un fichier CSV exporté depuis Excel (nom et matricule) suffit.</p></details>
+    <details><summary>Est-ce adapté aux téléphones ?</summary><p>Oui, l’application a été pensée d’abord pour l’écran d’un téléphone, avec une barre de navigation en bas de l’écran.</p></details>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap rv">
+  <h2>Votre prochaine rentrée <em>commence ici.</em></h2>
+  <a class="btn big" href="app.html">Créer mon compte</a>
+</div></section>
+<footer><div class="wrap"><span>EduSuivi · gestion et suivi scolaire pour la Côte d’Ivoire</span><span>La démo enregistre les données dans votre navigateur.</span></div></footer>
+<script src="site.js"></script>
+</body>
+</html>
