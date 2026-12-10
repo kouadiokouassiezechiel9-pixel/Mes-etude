@@ -237,7 +237,7 @@ function edtSum(list){
   const per=ids.map(id=>[cn(id),wk.filter(t=>t.cls==id).reduce((a,t)=>a+mins(t),0)]).filter(x=>x[0]);
   return`<div class="grid">${kp(wk.length,'Cours par semaine')}${kp(fh(wk.reduce((a,t)=>a+mins(t),0)),'Heures par semaine')}${kp(ids.length,'Classes')}${kp(k,'Conflits')}</div>
   <div class="card"><div class="ch">Mon emploi du temps final<button class="btn s sm" onclick="fusion()">Fusionner et nettoyer</button></div>
-  <p class="mu" style="margin:0 0 8px">Vous enseignez dans plusieurs classes, chacune avec son propre emploi du temps. EduSuivi rassemble tous les cours qui vous concernent en <b>un seul emploi du temps</b>, visible par vous seul. Les doublons sont supprimés et les créneaux qui se suivent dans une même classe sont fusionnés.</p>
+  <p class="mu" style="margin:0 0 8px">Vous enseignez dans plusieurs classes, chacune avec son propre emploi du temps. My School rassemble tous les cours qui vous concernent en <b>un seul emploi du temps</b>, visible par vous seul. Les doublons sont supprimés et les créneaux qui se suivent dans une même classe sont fusionnés.</p>
   ${per.length?`<div class="row">${per.map(x=>`<span class="tag">${esc(x[0])} : ${fh(x[1])} par semaine</span>`).join('')}</div>`:''}</div>`}
 function edtConf(list){const c=confl(list);if(!c.length)return'';
   return`<div class="card" style="border-left:5px solid var(--r)"><div class="ch">Conflits d’horaire<span class="tag r">${c.length}</span></div><p class="mu" style="margin-top:0">Vous ne pouvez pas être dans deux classes en même temps. Gardez un seul des deux cours.</p>
@@ -273,7 +273,7 @@ function prow(r,i){const K=mine(),ck=rowClash(r,i);
 function edtImp(){
   const mt=imp.rows.map((r,i)=>[r,i]).filter(x=>x[0].m>0),ot=imp.rows.map((r,i)=>[r,i]).filter(x=>!x[0].m),dated=imp.rows.some(r=>r.date);
   return`<div class="card"><div class="ch">Importer les emplois du temps en PDF</div>
-  <p class="mu" style="margin-top:0">Chaque classe a son emploi du temps. Choisissez <b>tous</b> les PDF d’un coup (un par classe, ou le PDF général de l’école). EduSuivi analyse chaque fichier, repère vos cours grâce à votre nom, reconnaît la classe d’après le titre du PDF, puis fabrique <b>un seul emploi du temps</b> pour vous. Chaque élève de vos classes verra seulement ses cours.</p>
+  <p class="mu" style="margin-top:0">Chaque classe a son emploi du temps. Choisissez <b>tous</b> les PDF d’un coup (un par classe, ou le PDF général de l’école). My School analyse chaque fichier, repère vos cours grâce à votre nom, reconnaît la classe d’après le titre du PDF, puis fabrique <b>un seul emploi du temps</b> pour vous. Chaque élève de vos classes verra seulement ses cours.</p>
   <div class="row"><input id="pname" value="${esc(imp.name||acc().name)}" oninput="imp.name=this.value" placeholder="Votre nom tel qu’il est écrit dans les PDF" style="flex:1;min-width:200px">
   <label class="btn s" style="cursor:pointer">${imp.files.length?'Ajouter d’autres PDF':'Choisir les PDF'}<input type="file" id="pf" accept="application/pdf,.pdf" multiple onchange="impFile(this)" hidden></label>${imp.raw.length?'<button class="btn s" onclick="impAgain()">Chercher ce nom</button>':''}</div>
   ${imp.busy?'<div class="hint">Lecture des PDF en cours…</div>':''}${imp.err?`<div class="hint" style="background:var(--rt);color:var(--r)">${esc(imp.err)}</div>`:''}

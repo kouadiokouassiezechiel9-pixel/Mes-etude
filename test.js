@@ -1,4 +1,4 @@
-/* Test automatisé EduSuivi CI : faux DOM + vm, sans dépendance. Lancer : node test.js */
+/* Test automatisé My School : faux DOM + vm, sans dépendance. Lancer : node test.js */
 const vm=require('vm'),fs=require('fs'),path=require('path');
 const FILES=['auth.js','admin.js','edt.js','niveau.js','app.js'];
 let pass=0,fail=0;
@@ -21,7 +21,7 @@ function mkCtx(store,adminPage){
   ctx.v=(id,val)=>{el(id).value=val};ctx.chk=(id,b)=>{el(id).checked=b};
   ctx.html=()=>el('app').innerHTML;
   ctx.as=email=>{ctx.E(`S.sess=S.accounts.find(a=>a.email=='${email}').id;enter()`)};
-  ctx.reg=f=>ctx.E(`regAccount(${JSON.stringify(f)})`);
+  ctx.reg=f=>{const e=f.et&&ctx.E(`S.etabs.find(x=>x.id=='${f.et}')`);if(e)f={...f,school:e.name,ville:e.ville};return ctx.E(`regAccount(${JSON.stringify(f)})`)};
   return ctx;
 }
 const BAD1=/éducateur|\bparents?\b|censeur|proviseur/i,BAD2=/undefined|NaN|\[object/;
@@ -90,14 +90,16 @@ T('Inscription : direction, personnel, refus au supérieur');
 eq(c.reg(U('dir','Dir Sec',{et:etC.id,subject:'Proviseur'})),'','la direction s’inscrit dans un lycée existant');
 eq(c.E('SELF().st'),'Actif','le premier compte direction est actif');
 eq(c.reg(U('dir','Dir Sup',{et:etS.id,subject:'Scolarité'})),'','première scolarité active');
-eq(c.reg(U('dir','Dir Neuf',{newName:'Collège Neuf',ville:'Daloa',niv:'sup'})),'','une direction peut créer un nouvel établissement');
+eq(c.reg(U('dir','Dir Neuf',{school:'Collège Neuf',ville:'Daloa',niv:'sup'})),'','une direction peut créer un nouvel établissement');
 const nn=c.E('S.etabs.find(e=>e.name=="Collège Neuf")');
 eq([nn.niv,nn.st],['sup','En attente'],'le nouvel établissement garde le niveau choisi, en attente');
 eq(c.reg(U('dir','Dir Deux',{et:etC.id})),'','un second compte direction s’inscrit');
 eq(c.E("S.users.find(u=>u.name=='Dir Deux').st"),'En attente','le second compte direction est en attente');
 const n0=c.E('S.accounts.length');
 ok(/éducateur/i.test(c.reg(U('educ','Educ Sup',{et:etS.id}))),'éducateur refusé au supérieur');
-eq(c.reg(U('prof','Prof Anonyme',{})),'Choisissez votre établissement dans la liste. S’il n’y figure pas, sa direction doit s’inscrire d’abord.','le personnel doit choisir un établissement');
+eq(c.reg(U('prof','Prof Anonyme',{})),'Saisissez le nom et la ville de votre école.','le personnel doit saisir son école');
+eq(c.E("findEt('  lycee   TEST ','bouake').id"),etC.id,'école reconnue sans accents ni majuscules');
+eq(c.E("findEt('Lycée Test','Daloa')||null"),null,'même nom dans une autre ville : autre école');
 eq(c.E('S.accounts.length'),n0,'aucun compte créé par les refus');
 eq(c.reg(U('prof','Prof Un',{et:etC.id,subject:'Maths'})),'','professeur 1');
 eq(c.reg(U('prof','Prof Deux',{et:etC.id,subject:'Français'})),'','professeur 2');

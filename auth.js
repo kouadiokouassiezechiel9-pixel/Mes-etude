@@ -32,18 +32,17 @@ function auth(){
   if(window.ADMIN_PAGE){const first=!S.accounts.some(a=>a.role=='admin');
     return`<div class="card" style="max-width:420px;margin:18px auto"><h2>${first?'Créer le compte propriétaire':'Espace propriétaire'}</h2>${first?'<div class="row"><input id="rn" placeholder="Votre nom" style="flex:1"></div>':''}<div class="row"><input id="re" type="email" placeholder="Adresse e-mail" style="flex:1"></div><div class="row"><input id="rp" type="password" placeholder="Mot de passe (6 caractères minimum)" style="flex:1"></div><p id="ae" style="color:var(--r);margin:0 0 10px"></p><button class="btn" onclick="${first?'doSetup()':'doLogin()'}">${first?'Créer mon compte':'Se connecter'}</button></div>`}
   const reg=am=='reg',R=[['eleve','Élève ou étudiant'],['parent','Parent'],['prof','Professeur ou enseignant'],['educ','Éducateur'],['dir','Direction ou scolarité']];
-  const eo=S.etabs.filter(e=>e.st!='Suspendu').map(e=>`<option value="${e.id}">${esc(e.name)} (${e.niv=='sup'?'supérieur':'collège et lycée'})</option>`).join('');
-  const sel=`<select id="rx" style="flex:1"><option value="">${ar=='dir'?'Établissement existant (ou créez-le ci-dessous)':'Choisissez votre établissement'}</option>${eo}</select>`;
+  const sch=`<input id="rxn" placeholder="Nom de votre école" style="flex:1"></div><div class="row"><input id="rxv" placeholder="Ville de l’école" style="flex:1"><select id="rxl"><option value="sec">Collège et lycée</option><option value="sup">Enseignement supérieur</option></select>`;
   const X={parent:'<input id="rt" placeholder="Votre numéro WhatsApp (ex. 07 00 00 00 00)" style="flex:1"></div><div class="row"><input id="rm" placeholder="Matricule de votre enfant" style="flex:1"></div><div class="row"><input id="rc" placeholder="Code de classe donné par l’établissement" style="flex:1">',
     eleve:'<input id="rm" placeholder="Votre matricule ou numéro étudiant" style="flex:1"></div><div class="row"><input id="rc" placeholder="Code de la classe ou de la promotion" style="flex:1">',
-    prof:`<input id="rs" placeholder="Matière enseignée" style="flex:1"></div><div class="row">${sel}`,
-    educ:`<input id="rs" placeholder="Fonction (éducateur, surveillant…)" style="flex:1"></div><div class="row">${sel}`,
-    dir:`<input id="rs" placeholder="Fonction (proviseur, censeur, scolarité…)" style="flex:1"></div><div class="row">${sel}</div><p class="mu" style="margin:0 0 8px">Votre établissement n’est pas dans la liste ? Créez-le :</p><div class="row"><input id="rxn" placeholder="Nom du nouvel établissement" style="flex:1"><input id="rxv" placeholder="Ville"></div><div class="row"><select id="rxl"><option value="sec">Collège et lycée</option><option value="sup">Enseignement supérieur</option></select>`};
+    prof:`<input id="rs" placeholder="Matière enseignée" style="flex:1"></div><div class="row">${sch}`,
+    educ:`<input id="rs" placeholder="Fonction (éducateur, surveillant…)" style="flex:1"></div><div class="row">${sch}`,
+    dir:`<input id="rs" placeholder="Fonction (proviseur, censeur, scolarité…)" style="flex:1"></div><div class="row">${sch}`};
   return`<div class="card" style="max-width:480px;margin:18px auto"><h2>${reg?'Créer mon compte':'Connexion'}</h2>
   ${reg?`<p class="mu" style="margin-top:0">Vous vous inscrivez en tant que :</p><div class="seg" style="margin-bottom:12px">${R.map(r=>`<button class="${ar==r[0]?'on':''}" onclick="ar='${r[0]}';render()">${r[1]}</button>`).join('')}</div><div class="row"><input id="rn" placeholder="Nom et prénoms" style="flex:1"></div>`:''}
   <div class="row"><input id="re" type="email" placeholder="Adresse e-mail" style="flex:1"></div>
   <div class="row"><input id="rp" type="password" placeholder="Mot de passe (6 caractères minimum)" style="flex:1"></div>
-  ${reg?`<div class="row">${X[ar]}</div>${ar=='prof'||ar=='educ'||ar=='dir'?'<p class="mu" style="margin:0 0 8px">Votre compte restera « En attente » jusqu’à sa validation par la direction (sauf pour le premier compte de direction d’un établissement).</p>':''}`:''}
+  ${reg?`<div class="row">${X[ar]}</div>${ar=='prof'||ar=='educ'||ar=='dir'?'<p class="mu" style="margin:0 0 8px">Votre compte restera « En attente » jusqu’à sa validation par la direction (sauf pour le premier compte de direction d’une école). Écrivez le même nom et la même ville que vos collègues.</p>':''}`:''}
   <p id="ae" style="color:var(--r);margin:0 0 10px"></p>
   <div class="row"><button class="btn" onclick="${reg?'doReg()':'doLogin()'}">${reg?'Créer mon compte':'Se connecter'}</button><button class="btn s" onclick="am='${reg?'login':'reg'}';render()">${reg?'J’ai déjà un compte':'Créer un compte'}</button></div></div>`;
 }
@@ -63,6 +62,10 @@ function joinKid(code,mat,U){const c=S.classes.find(k=>k.code.toUpperCase()==Str
   const s=S.students.find(x=>x.cls==c.id&&x.mat.toLowerCase()==String(mat).trim().toLowerCase());if(!s)return'Matricule introuvable dans cette classe. Demandez à l’établissement d’ajouter votre enfant.';
   U.links=U.links||[];if(U.links.some(l=>l.sid==s.id))return'Cet enfant est déjà ajouté.';U.links.push({cls:c.id,sid:s.id});return''}
 
+/* Même école malgré les majuscules, accents ou espaces ; la ville distingue les homonymes */
+const schoolKey=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function findEt(n,v){const l=S.etabs.filter(e=>schoolKey(e.name)==schoolKey(n));return l.find(e=>schoolKey(e.ville)==schoolKey(v))||l.find(e=>!schoolKey(e.ville))}
+
 /* Création de compte (sans toucher au DOM) : renvoie un message d’erreur, ou '' si tout est bon */
 function regAccount(f){
   const n=(f.name||'').trim(),e=(f.email||'').trim().toLowerCase(),p=f.pw||'',r=f.role;
@@ -75,12 +78,10 @@ function regAccount(f){
   else if(r=='parent'){U.tel=(f.tel||'').trim();U.links=[];if(!U.tel||!(f.mat||'').trim()||!(f.code||'').trim())return'Le numéro WhatsApp, le matricule de l’enfant et le code de classe sont obligatoires.';
     const x=joinKid(f.code,f.mat,U);if(x)return x}
   else{
-    let et=S.etabs.find(x=>x.id==f.et),made=null;
-    if(!et&&r=='dir'){const nn=(f.newName||'').trim();
-      if(!nn)return'Choisissez votre établissement, ou saisissez le nom du nouvel établissement.';
-      et=S.etabs.find(x=>x.name.toLowerCase()==nn.toLowerCase());
-      if(!et)et=made={id:'et'+uid(),name:nn,ville:(f.ville||'').trim()||'–',st:'En attente',niv:f.niv=='sup'?'sup':'sec',compens:false}}
-    if(!et)return'Choisissez votre établissement dans la liste. S’il n’y figure pas, sa direction doit s’inscrire d’abord.';
+    const nn=(f.school||'').trim().replace(/\s+/g,' '),vv=(f.ville||'').trim();
+    if(!nn||!vv)return'Saisissez le nom et la ville de votre école.';
+    let et=findEt(nn,vv),made=null;
+    if(!et)et=made={id:'et'+uid(),name:nn,ville:vv,st:'En attente',niv:f.niv=='sup'?'sup':'sec',compens:false};
     if(et.st=='Suspendu')return'Cet établissement est suspendu.';
     const bad=regRefuse(r,et);if(bad)return bad;
     const first=r=='dir'&&(made||!S.users.some(u=>u.et==et.id&&u.r=='dir'&&u.st=='Actif'));
@@ -89,7 +90,7 @@ function regAccount(f){
     S.users.push({id:U.id,name:n,subject:U.subject,et:et.id,r,st:first?'Actif':'En attente'})}
   S.accounts.push(U);S.sess=U.id;save();return''}
 function doReg(){
-  const r=regAccount({role:ar,name:gv('rn'),email:gv('re'),pw:($('rp')||{}).value||'',mat:gv('rm'),code:gv('rc'),tel:gv('rt'),subject:gv('rs'),et:gv('rx'),newName:gv('rxn'),ville:gv('rxv'),niv:gv('rxl')});
+  const r=regAccount({role:ar,name:gv('rn'),email:gv('re'),pw:($('rp')||{}).value||'',mat:gv('rm'),code:gv('rc'),tel:gv('rt'),subject:gv('rs'),school:gv('rxn'),ville:gv('rxv'),niv:gv('rxl')});
   if(r)return err(r);enter();toast('Bienvenue '+acc().name.split(' ')[0]);
 }
 function doLogin(){
