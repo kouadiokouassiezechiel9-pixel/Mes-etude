@@ -60,11 +60,11 @@ function avg(id,c,pub,t){
   const T=t===undefined?TM:t,k=S.classes.find(x=>x.id==c);if(!k)return null;
   if(nivC(k)=='sup')return semRes(id,k,T,pub).m;
   let a=0,b=0;S.affs.filter(x=>x.cls==c).forEach(x=>{const m=avgA(id,x,pub,T);if(m!=null){a+=m*x.coef;b+=x.coef}});return b?a/b:null}
-function rank(id,c,pub,t){const m=avg(id,c,pub,t);if(m==null)return'–';const l=S.students.filter(s=>s.cls==c).map(s=>avg(s.id,c,pub,t)).filter(x=>x!=null).sort((a,b)=>b-a);return(l.indexOf(m)+1)+'/'+l.length}
-function rankA(id,a,pub,t){const m=avgA(id,a,pub,t);if(m==null)return'–';const l=S.students.filter(s=>s.cls==a.cls).map(s=>avgA(s.id,a,pub,t)).filter(x=>x!=null).sort((x,y)=>y-x);return(l.indexOf(m)+1)+'/'+l.length}
+function rank(id,c,pub,t){if(window.NOPEERS&&role=='eleve')return'–';const m=avg(id,c,pub,t);if(m==null)return'–';const l=S.students.filter(s=>s.cls==c).map(s=>avg(s.id,c,pub,t)).filter(x=>x!=null).sort((a,b)=>b-a);return(l.indexOf(m)+1)+'/'+l.length}
+function rankA(id,a,pub,t){if(window.NOPEERS&&role=='eleve')return'–';const m=avgA(id,a,pub,t);if(m==null)return'–';const l=S.students.filter(s=>s.cls==a.cls).map(s=>avgA(s.id,a,pub,t)).filter(x=>x!=null).sort((x,y)=>y-x);return(l.indexOf(m)+1)+'/'+l.length}
 const mean=a=>{a=a.filter(x=>x!=null);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
-const classAvg=(c,pub,t)=>mean(S.students.filter(s=>s.cls==c).map(s=>avg(s.id,c,pub,t)));
-const classAvgA=(a,pub,t)=>mean(S.students.filter(s=>s.cls==a.cls).map(s=>avgA(s.id,a,pub,t)));
+const classAvg=(c,pub,t)=>window.NOPEERS&&role=='eleve'?null:mean(S.students.filter(s=>s.cls==c).map(s=>avg(s.id,c,pub,t)));
+const classAvgA=(a,pub,t)=>window.NOPEERS&&role=='eleve'?null:mean(S.students.filter(s=>s.cls==a.cls).map(s=>avgA(s.id,a,pub,t)));
 
 /* ---------- onglets selon le rôle et le niveau ---------- */
 function TABS(){
