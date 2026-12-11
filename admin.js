@@ -1,5 +1,5 @@
 /* Espaces propriétaire, direction ou scolarité, éducateur (suivi), annonces, exports */
-function ensureX(){S.accounts=S.accounts||[];S.etabs=S.etabs||[];S.users=S.users||[];S.ann=S.ann||[];S.log=S.log||[];S.affs=S.affs||[];S.ues=S.ues||[];S.sess=S.sess||null}
+function ensureX(){S.accounts=S.accounts||[];S.etabs=S.etabs||[];S.etabs.forEach(e=>{if(e.st=='En attente')e.st='Validé'});S.users=S.users||[];S.ann=S.ann||[];S.log=S.log||[];S.affs=S.affs||[];S.ues=S.ues||[];S.sess=S.sess||null}
 const nm=id=>(S.accounts.find(a=>a.id==id)||{}).name||'–';
 const lg=t=>{S.log.unshift({d:new Date().toLocaleString('fr-FR'),t});S.log=S.log.slice(0,30)};
 const stg=s=>`<span class="tag ${s=='Suspendu'?'r':s=='En attente'?'o':''}">${s}</span>`;
@@ -12,15 +12,15 @@ function ulab(u){const n=((S.etabs.find(e=>e.id==u.et)||{}).niv)||'sec';return u
 
 /* ---------- propriétaire ---------- */
 function adm(){
-  return`${hero('Administration','générale','Établissements, comptes et journal des opérations.')}<div class="grid">${kp(S.etabs.length,'Établissements')}${kp(S.etabs.filter(e=>e.st=='En attente').length,'À valider')}${kp(S.users.filter(u=>u.r=='prof').length,'Professeurs et enseignants')}${kp(S.students.length,'Élèves et étudiants')}${kp(S.users.filter(u=>u.st=='Suspendu').length+S.etabs.filter(e=>e.st=='Suspendu').length,'Suspendus')}</div>
+  return`${hero('Administration','générale','Établissements, comptes et journal des opérations.')}<div class="grid">${kp(S.etabs.length,'Établissements')}${kp(S.users.filter(u=>u.r=='prof').length,'Professeurs et enseignants')}${kp(S.students.length,'Élèves et étudiants')}${kp(S.users.filter(u=>u.st=='Suspendu').length+S.etabs.filter(e=>e.st=='Suspendu').length,'Suspendus')}</div>
   <div class="card"><div class="row"><input id="xn" placeholder="Nom de l’établissement"><input id="xv" placeholder="Ville"><select id="xl"><option value="sec">Collège et lycée</option><option value="sup">Enseignement supérieur</option></select><label class="chk"><input type="checkbox" id="xc">Compensation entre UE (supérieur)</label><button class="btn" onclick="addEt()">Enregistrer</button></div>
-  <div class="tw"><table><tr><th>Établissement</th><th>Ville</th><th>Niveau</th><th>Statut</th><th></th></tr>${S.etabs.map(e=>`<tr><td>${esc(e.name)}</td><td>${esc(e.ville)}</td><td>${nivName(e.niv)}</td><td>${stg(e.st)}</td><td>${e.st=='En attente'?`<button class="btn sm" onclick="setEt('${e.id}','Validé')">Valider</button>`:e.st=='Suspendu'?`<button class="btn s sm" onclick="setEt('${e.id}','Validé')">Réactiver</button>`:`<button class="btn d sm" onclick="setEt('${e.id}','Suspendu')">Suspendre</button>`}</td></tr>`).join('')}</table></div></div>`;
+  <div class="tw"><table><tr><th>Établissement</th><th>Ville</th><th>Niveau</th><th>Statut</th><th></th></tr>${S.etabs.map(e=>`<tr><td>${esc(e.name)}</td><td>${esc(e.ville)}</td><td>${nivName(e.niv)}</td><td>${stg(e.st)}</td><td>${e.st=='Suspendu'?`<button class="btn s sm" onclick="setEt('${e.id}','Validé')">Réactiver</button>`:`<button class="btn d sm" onclick="setEt('${e.id}','Suspendu')">Suspendre</button>`}</td></tr>`).join('')}</table></div></div>`;
 }
 function addEt(){if(!ok('admin'))return toast('Action non autorisée');
   const n=$('xn').value.trim();if(!n)return toast('Saisissez le nom de l’établissement');
   if(S.etabs.some(e=>e.name.toLowerCase()==n.toLowerCase()))return toast('Cet établissement existe déjà');
   const nv=$('xl').value=='sup'?'sup':'sec';
-  S.etabs.push({id:'et'+uid(),name:n,ville:$('xv').value.trim()||'–',st:'En attente',niv:nv,compens:nv=='sup'&&!!$('xc').checked});lg('Établissement enregistré : '+n+' ('+nivName(nv)+')');save();render();toast('Établissement en attente de validation')}
+  S.etabs.push({id:'et'+uid(),name:n,ville:$('xv').value.trim()||'–',st:'Validé',niv:nv,compens:nv=='sup'&&!!$('xc').checked});lg('Établissement enregistré : '+n+' ('+nivName(nv)+')');save();render();toast('Établissement enregistré')}
 function setEt(id,st){if(!ok('admin'))return toast('Action non autorisée');const e=S.etabs.find(x=>x.id==id);if(!e)return;e.st=st;lg(e.name+' : '+st);save();render()}
 
 function usr(){
@@ -35,7 +35,6 @@ function tgl(k,id){if(!ok('admin'))return toast('Action non autorisée');const u
 function eta(){
   const U=acc(),e=S.etabs.find(x=>x.id==U.et),ks=mine(),n=ks.reduce((t,c)=>t+stu(c.id).length,0),pe=S.users.filter(u=>u.et==U.et&&u.st=='En attente').length;
   return`${hero(W('dir'),esc(e?e.name:'Mon établissement'),nivName(e&&e.niv)+' : résultats et présences de tout l’établissement.')}
-  ${e&&e.st=='En attente'?'<div class="hint" style="background:var(--ot);color:var(--o)">Votre établissement attend sa validation par l’administration de la plateforme.</div>':''}
   ${pe?`<div class="hint" style="background:var(--ot);color:var(--o)">${pe} compte(s) du personnel attendent votre validation. <button class="btn sm" onclick="go('prs')">Voir le personnel</button></div>`:''}
   <div class="row">${termSeg()}</div><div class="grid">${kp(n,W('eleves'))}${kp(S.users.filter(u=>u.et==U.et&&u.r=='prof'&&u.st=='Actif').length,W('profs'))}${kp(ks.length,W('clss'))}${kp(S.affs.filter(a=>ks.some(c=>c.id==a.cls)).length,niv()=='sup'?'Enseignements':'Affectations')}</div>
   ${ks.length?`<div class="card tw"><table><tr><th>${W('cls')}</th><th>Niveau</th><th>Effectif</th><th>Moyenne</th><th>Réussite</th><th>Présence</th></tr>${ks.map(c=>{const s=clsStats(c);return`<tr><td>${esc(c.name)}</td><td>${esc(c.level||'–')}</td><td>${stu(c.id).length}</td><td>${f(s.m)}</td><td>${s.ok==null?'–':s.ok+' %'}</td><td>${s.p==null?'–':s.p+' %'}</td></tr>`}).join('')}</table></div>

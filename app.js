@@ -35,7 +35,7 @@ function side(){
   else if(r=='educ'||r=='dir'){const q=mine().reduce((t,c)=>t+(c.req||[]).length,0);if(q)n.push(q+' demande(s) d’inscription à confirmer');
     if(r=='dir'){const p=S.users.filter(u=>u.et==U.et&&u.st=='En attente').length;if(p)n.push(p+' compte(s) du personnel à valider')}
     S.ann.filter(a=>!a.et||a.et==U.et).slice(0,3).forEach(a=>n.push(a.txt))}
-  else if(r=='admin'){const q=S.etabs.filter(e=>e.st=='En attente').length;if(q)n.push(q+' établissement(s) à valider');S.log.slice(0,3).forEach(l=>n.push(l.t))}
+  else if(r=='admin'){S.log.slice(0,3).forEach(l=>n.push(l.t))}
   else S.ann.filter(a=>!a.et||a.et==U.et).slice(0,3).forEach(a=>n.push(a.txt));
   const cal=r=='admin'?'':`<h3>${mo[0].toUpperCase()+mo.slice(1)}</h3><div class="cal">${DAYS.map((x,i)=>{const dt=new Date(d);dt.setDate(d.getDate()-dow+i);return`<div class="${i==dow?'on':''}"><small>${x.slice(0,3)}</small><b>${dt.getDate()}</b><u>${'•'.repeat(Math.min(dayCount(sc,dt),3))}</u></div>`}).join('')}</div>
   <h4>Prochains cours</h4>${upcoming(sc,4).length?upcoming(sc,4).map(t=>`<div class="it"><b>${t.day} ${t.start}–${t.end}</b><span>${esc(cn(t.cls))} · ${esc(t.subject)}${t.type?' · '+t.type:''}${t.room?' · '+esc(t.room):''}</span></div>`).join(''):'<div class="it"><span>Aucun cours programmé.</span></div>'}`;

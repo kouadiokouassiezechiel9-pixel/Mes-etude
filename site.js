@@ -29,7 +29,7 @@ var R=[
 ['Pa','Parent','Suivez votre enfant <em>de près</em>','Informé dès qu’il se passe quelque chose.',['Alerte d’absence dans son espace','Bulletin et notes publiées','Plusieurs enfants, plusieurs matières','Contact WhatsApp du professeur']],
 ['D','Délégué','Un coup de main, <em>sans les clés</em>','Le délégué aide le professeur dans un cadre précis.',['Fait l’appel de la classe','Saisit les notes confiées par le professeur','Ne publie rien, ne voit pas les moyennes','Ne peut pas saisir sa propre note']],
 ['É','Établissement','Toute l’école <em>d’un regard</em>','Pour la direction, les censeurs et les éducateurs.',['Professeurs et classes de l’école','Résultats et présences par classe','Évolution par trimestre','Annonces à toute l’école']],
-['A','Administration','Le contrôle <em>de la plateforme</em>','Pour le propriétaire de l’application.',['Validation des établissements','Suspension de comptes','Journal de toutes les opérations','Annonces générales']]];
+['A','Administration','Le contrôle <em>de la plateforme</em>','Pour le propriétaire de l’application.',['Suivi des établissements','Suspension de comptes','Journal de toutes les opérations','Annonces générales']]];
 var tb=document.getElementById('tabs'),pn=document.getElementById('pn');
 tb.innerHTML=R.map(function(x,i){return'<button data-i="'+i+'"><i>'+x[0]+'</i>'+x[1]+'</button>'}).join('');
 function show(i){var x=R[i];tb.querySelectorAll('button').forEach(function(b,k){b.classList.toggle('on',k==i)});

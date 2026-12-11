@@ -81,7 +81,7 @@ function regAccount(f){
     const nn=(f.school||'').trim().replace(/\s+/g,' '),vv=(f.ville||'').trim();
     if(!nn||!vv)return'Saisissez le nom et la ville de votre école.';
     let et=findEt(nn,vv),made=null;
-    if(!et)et=made={id:'et'+uid(),name:nn,ville:vv,st:'En attente',niv:f.niv=='sup'?'sup':'sec',compens:false};
+    if(!et)et=made={id:'et'+uid(),name:nn,ville:vv,st:'Validé',niv:f.niv=='sup'?'sup':'sec',compens:false};
     if(et.st=='Suspendu')return'Cet établissement est suspendu.';
     const bad=regRefuse(r,et);if(bad)return bad;
     const first=r=='dir'&&(made||!S.users.some(u=>u.et==et.id&&u.r=='dir'&&u.st=='Actif'));

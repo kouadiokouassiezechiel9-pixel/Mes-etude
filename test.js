@@ -82,8 +82,7 @@ c.v('xn','Université Test');c.v('xv','Abidjan');c.v('xl','sup');c.chk('xc',true
 c.v('xn','Lycée Test');c.v('xv','Bouaké');c.v('xl','sec');c.chk('xc',false);c.E('addEt()');
 const etS=c.E('S.etabs.find(e=>e.name=="Université Test")'),etC=c.E('S.etabs.find(e=>e.name=="Lycée Test")');
 eq([etS.niv,etS.compens,etC.niv,etC.compens],['sup',true,'sec',false],'niveau et compensation choisis à la création');
-c.E(`setEt('${etS.id}','Validé');setEt('${etC.id}','Validé')`);
-eq(c.E('S.etabs.map(e=>e.st)'),['Validé','Validé'],'validation par le propriétaire');
+eq(c.E('S.etabs.map(e=>e.st)'),['Validé','Validé'],'école active sans validation du propriétaire');
 c.E('ADMIN_PAGE=false');c.E('logout()');
 
 T('Inscription : direction, personnel, refus au supérieur');
@@ -92,7 +91,7 @@ eq(c.E('SELF().st'),'Actif','le premier compte direction est actif');
 eq(c.reg(U('dir','Dir Sup',{et:etS.id,subject:'Scolarité'})),'','première scolarité active');
 eq(c.reg(U('dir','Dir Neuf',{school:'Collège Neuf',ville:'Daloa',niv:'sup'})),'','une direction peut créer un nouvel établissement');
 const nn=c.E('S.etabs.find(e=>e.name=="Collège Neuf")');
-eq([nn.niv,nn.st],['sup','En attente'],'le nouvel établissement garde le niveau choisi, en attente');
+eq([nn.niv,nn.st],['sup','Validé'],'le nouvel établissement garde le niveau choisi, actif aussitôt');
 eq(c.reg(U('dir','Dir Deux',{et:etC.id})),'','un second compte direction s’inscrit');
 eq(c.E("S.users.find(u=>u.name=='Dir Deux').st"),'En attente','le second compte direction est en attente');
 const n0=c.E('S.accounts.length');
